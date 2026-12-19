@@ -1,17 +1,44 @@
-# pocket_track
+# PocketTrack
 
-Personal finance and budget tracking application.
+PocketTrack is a personal finance app built with Flutter and Dart. It tracks your running balance across all transactions and shows how much of this month's spending budget you've used. The interface is in Turkish and amounts are in Turkish lira (₺).
 
-## Getting Started
+## How it works
 
-This project is a starting point for a Flutter application.
+- Tap the balance card to set your opening balance.
+- Tap the monthly budget card to set a spending limit.
+- Use **+** to add income or an expense. Enter a name and amount, then keep today's date or choose an earlier date.
+- Open **İşlemler** to see all transactions, filter by income or expenses, or swipe left to delete an entry.
 
-A few resources to get you started if this is your first Flutter project:
+The dashboard shows the three most recently added transactions. A previous month's expense reduces the running balance but leaves this month's budget unchanged. Income increases the balance without changing the spending limit.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Data storage
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+PocketTrack saves transactions as JSON strings and stores the opening balance and monthly limit locally using `shared_preferences`. It recalculates totals from saved transactions on startup. There is no cloud backup or account sync. Clearing app data can erase your records.
+
+## Run locally
+
+With Flutter installed and an Android device or emulator connected, run:
+
+```sh
+git clone https://github.com/rhaiowo/PocketTrack.git
+cd PocketTrack
+flutter pub get
+flutter run
+```
+
+To check the code and build an Android release APK:
+
+```sh
+flutter analyze
+flutter build apk --release
+```
+
+The APK is written to `build/app/outputs/flutter-apk/app-release.apk`.
+
+## Platform status
+
+Tested manually on an Android emulator and a physical Android phone. The repository includes an iOS project, but iOS has not been tested.
+
+## Development
+
+I built PocketTrack to practice Flutter state management with `setState`, passing data between screens with `Navigator`, and saving data locally. I used AI assistance for parts of the layout, monthly spending calculations, debugging, and the app icon.
