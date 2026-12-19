@@ -11,6 +11,15 @@ PocketTrack is a personal finance app built with Flutter and Dart. It tracks you
 
 The dashboard shows the three most recently added transactions. A previous month's expense reduces the running balance but leaves this month's budget unchanged. Income increases the balance without changing the spending limit.
 
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/dashboard.jpeg" width="23%" alt="Dashboard">
+  <img src="screenshots/transactions.jpeg" width="23%" alt="Transactions">
+  <img src="screenshots/add_income.jpeg" width="23%" alt="Add Income">
+  <img src="screenshots/add_expense.jpeg" width="23%" alt="Add Expense">
+</p>
+
 ## Data storage
 
 PocketTrack saves transactions as JSON strings and stores the opening balance and monthly limit locally using `shared_preferences`. It recalculates totals from saved transactions on startup. There is no cloud backup or account sync. Clearing app data can erase your records.
