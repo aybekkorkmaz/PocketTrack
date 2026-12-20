@@ -1,3 +1,5 @@
+![PocketTrack App Showcase](assets/pockettrack_showcase.png)
+
 # PocketTrack
 
 PocketTrack is a personal finance app built with Flutter and Dart. It brings transactions, a running balance and monthly spending progress together in a simple dashboard. The interface is in Turkish and amounts are displayed in Turkish lira (₺).
