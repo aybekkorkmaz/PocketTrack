@@ -53,3 +53,38 @@ Tested manually on an Android emulator and a physical Android phone. The reposit
 ## Development
 
 I built PocketTrack to practice Flutter state management with `setState`, passing data between screens with `Navigator`, and saving data locally. I used AI assistance for parts of the layout, monthly spending calculations, debugging, and the app icon.
+
+## Project Case Study
+
+### 1. The Problem
+
+Tracking personal income and expenses alongside a monthly budget can make it difficult to see both the available balance and current spending in one place. PocketTrack addresses the need for a simple app that brings these views together.
+
+### 2. The Solution
+
+PocketTrack provides:
+
+- Income and expense tracking
+- Running balance management
+- Monthly budget tracking
+- Transaction history and filtering
+- Local data persistence
+
+### 3. Technical Challenges
+
+I separated the running balance from monthly spending: income and expenses affect the balance, while monthly spending counts expenses for the current month. An expense dated in an earlier month still reduces the balance without changing the current month's budget progress.
+
+I used the selected transaction date in the monthly calculation, so a backdated expense is counted only when its date falls in the month being calculated. I serialized transactions as JSON strings and stored them locally using SharedPreferences. When the app reopens, it loads the saved data and recalculates totals.
+
+### 4. What I Learned
+
+This project gave me practical experience with:
+
+- Flutter UI development
+- Dart data modeling
+- Stateful widgets and setState
+- Navigation with Navigator
+- JSON serialization
+- SharedPreferences
+- Date-based calculations
+- Debugging and problem solving
